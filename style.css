@@ -1,0 +1,152 @@
+:root {
+  --phosphor: #d8ffb0;
+  --bezel: #1a1612;
+  --cream: #e6d3a8;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #2a2118 0%, #0c0a08 55%, #050403 100%);
+  color: var(--cream);
+  font-family: "Courier New", Courier, monospace;
+}
+
+.cabinet {
+  width: min(920px, 100%, calc((100vh - 190px) * 800 / 480));
+}
+
+.bezel {
+  background:
+    linear-gradient(180deg, #3a3228 0%, #241e18 18%, #14110e 100%);
+  border-radius: 28px;
+  padding: 18px 18px 12px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 24px 50px rgba(0, 0, 0, 0.55),
+    0 2px 0 #000;
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2px 10px 12px;
+  letter-spacing: 0.42em;
+  font-size: 13px;
+}
+
+.logo {
+  color: #f2e2c0;
+  font-weight: 700;
+}
+
+.mode {
+  color: #9a8666;
+  letter-spacing: 0.28em;
+  font-size: 12px;
+}
+
+.screen-wrap {
+  position: relative;
+  aspect-ratio: 800 / 480;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 3px #0a0908,
+    inset 0 0 0 1px rgba(216, 255, 176, 0.16),
+    inset 0 0 80px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #07140c;
+}
+
+.glass,
+.scanlines,
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glass {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 18%,
+    transparent 36%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+
+.hint {
+  margin: 12px 0 6px;
+  text-align: center;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  color: #cbb892;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 3px 7px 2px;
+  border: 1px solid #8d784f;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: #2c261c;
+  color: #f3e6c8;
+  letter-spacing: 0;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.dot {
+  margin: 0 0.35em;
+  color: #6d5b3e;
+}
+
+@media (max-width: 640px) {
+  .brand {
+    letter-spacing: 0.28em;
+  }
+
+  .hint {
+    letter-spacing: 0.06em;
+    font-size: 12px;
+  }
+}
